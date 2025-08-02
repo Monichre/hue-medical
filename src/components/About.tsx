@@ -1,0 +1,75 @@
+'use client'
+import React, {useRef} from 'react'
+import {useParallax, useFadeIn} from '../hooks/useParallax'
+export const About = () => {
+  const textRef = useRef<HTMLDivElement>(null)
+  const imageRef = useRef<HTMLDivElement>(null)
+  const borderTopRef = useRef<HTMLDivElement>(null)
+  const borderBottomRef = useRef<HTMLDivElement>(null)
+  const {style: textStyle} = useFadeIn(textRef, {
+    delay: 0.2,
+  })
+  const {style: imageStyle} = useParallax(imageRef, {
+    speed: 0.15,
+  })
+  const {style: borderTopStyle} = useParallax(borderTopRef, {
+    speed: -0.1,
+  })
+  const {style: borderBottomStyle} = useParallax(borderBottomRef, {
+    speed: 0.1,
+  })
+  return (
+    <section
+      id='about'
+      className='py-24 md:py-32 px-6 md:px-12 overflow-hidden'
+    >
+      <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center'>
+        <div ref={textRef} style={textStyle}>
+          <h2 className='font-serif font-bold text-4xl md:text-5xl leading-tight'>
+            Recovery, Re-imagined.
+          </h2>
+          <div className='w-24 h-px bg-[#C6B8A3] mt-6 mb-8'></div>
+          <p className='text-lg leading-relaxed mb-6 font-light'>
+            Our clinicians combine medication-assisted treatment with
+            evidence-based therapy to help you reclaim your story.
+          </p>
+          <p className='text-lg leading-relaxed mb-8 font-light'>
+            At Hue Medical, we believe that healing should be as beautiful as it
+            is effective. Our approach integrates the latest clinical research
+            with an environment designed to soothe, inspire, and elevate.
+          </p>
+          <a
+            href='#services'
+            className='inline-flex items-center text-[#1C3B30] font-medium hover:underline transition-all duration-300 hover:translate-x-1'
+          >
+            Discover our approach
+            <span className='ml-2 transition-transform duration-300'>→</span>
+          </a>
+        </div>
+        <div className='relative'>
+          <div
+            ref={borderTopRef}
+            className='absolute -top-6 -left-6 w-24 h-24 border border-[#C6B8A3]'
+            style={borderTopStyle}
+          ></div>
+          <div
+            ref={imageRef}
+            className='relative overflow-hidden'
+            style={imageStyle}
+          >
+            <img
+              src='/u7869492466_Design_hyper-realistic_imagery_in_a_visual_aesthe_d818954e-2016-421f-b0b5-8c7237ed6401_0.png'
+              alt='Artistic portrait with digital glitch effects'
+              className='w-full h-auto'
+            />
+          </div>
+          <div
+            ref={borderBottomRef}
+            className='absolute -bottom-6 -right-6 w-24 h-24 border border-[#C6B8A3]'
+            style={borderBottomStyle}
+          ></div>
+        </div>
+      </div>
+    </section>
+  )
+}
