@@ -23,7 +23,6 @@ export const Hero = () => {
       >
         <img
           src='https://uploadthingy.s3.us-west-1.amazonaws.com/n1rZoQ7TcnNSCpGr8fERyS/PNG_image.png'
-
           alt='Two people in conversation within an illuminated frame'
           className='w-full h-full object-cover transition-transform duration-700 ease-out'
         />
@@ -59,7 +58,7 @@ export const Hero = () => {
       </div>
     </section>
   )
-// }
+}
 
 // 'use client'
 // import React, {useRef} from 'react'
