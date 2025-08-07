@@ -14,12 +14,18 @@ import {
   Roboto,
   Roboto_Slab,
   Rubik,
-  Rubik_Mono_One,
-  Rubik_Dirt,
-  Rubik_Glitch,
+  Space_Mono,
   Lora,
 } from 'next/font/google'
 import './globals.css'
+import {cn} from '@/lib/utils'
+
+const space_mono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-space-mono',
+})
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -103,8 +109,36 @@ const lora = Lora({
 })
 
 export const metadata: Metadata = {
-  title: 'Hue Medical',
-  description: 'Hue Medical',
+  title: {
+    template: '%s | Hue Medical',
+    default: 'Hue Medical - Mental Health & Addiction Management',
+  },
+  description:
+    'Mental Health and Addiction Management. There will be help along the way.',
+  openGraph: {
+    title: 'Hue Medical',
+    description:
+      'Mental Health and Addiction Management. There will be help along the way.',
+    url: 'https://hue-medical-landing-page.vercel.app/', // Replace with your actual domain
+    siteName: 'Hue Medical',
+    images: [
+      {
+        url: '/opengraph-image.png', // Automatically sourced from app/opengraph-image.png
+        width: 800,
+        height: 800,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hue Medical',
+    description:
+      'Mental Health and Addiction Management. There will be help along the way.',
+    images: ['/opengraph-image.png'], // Automatically sourced from app/opengraph-image.png
+  },
+  generator: 'v0.dev',
 }
 
 export default function RootLayout({
@@ -113,9 +147,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang='en'>
+    <html lang='en' suppressHydrationWarning>
       <body
-        className={`${oswald.variable} ${leagueSpartan.variable} ${nunitoSans.variable} ${robotoCondensed.variable} ${nobile.variable} ${inter.variable} ${poppins.variable} ${roboto.variable} ${robotoSlab.variable} ${rubik.variable}  ${lora.variable} antialiased`}
+        className={cn(
+          'min-h-screen bg-gradient-to-br from-sage-900 via-black to-sage-800 text-sage-100 font-primary relative',
+          `${oswald.variable} ${leagueSpartan.variable} ${nunitoSans.variable} ${robotoCondensed.variable} ${nobile.variable} ${inter.variable} ${space_mono.variable} ${poppins.variable} ${roboto.variable} ${robotoSlab.variable} ${rubik.variable}  ${lora.variable} antialiased`
+        )}
       >
         {children}
       </body>

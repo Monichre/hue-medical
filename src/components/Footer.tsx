@@ -6,9 +6,7 @@ export const Footer = () => {
       <div className='max-w-7xl mx-auto'>
         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12'>
           <div>
-            <div className='text-2xl font-serif tracking-wider mb-6'>
-              HUE MEDICAL
-            </div>
+            <div className='text-2xl  tracking-wider mb-6'>HUE MEDICAL</div>
             <p className='text-[#F5F4F2]/70 leading-relaxed font-light'>
               Elevated care for mind & body. A new approach to mental healthcare
               where clinical excellence meets aesthetic refinement.

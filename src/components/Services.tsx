@@ -47,7 +47,7 @@ export const Services = () => {
         style={bgImageStyle}
       >
         <img
-          src='/u7869492466_Design_hyper-realistic_imagery_in_a_visual_aesthe_64b9d0f5-fdf1-43bf-add4-11244a549995_1.png'
+          src='/20.png'
           alt='Abstract portrait with typography'
           className='w-full h-full object-cover object-center'
         />
@@ -59,7 +59,7 @@ export const Services = () => {
           style={headingStyle}
         >
           <h2
-            className='font-serif font-bold text-4xl md:text-5xl leading-tight tracking-wide glitch-text'
+            className=' font-bold text-4xl md:text-5xl leading-tight tracking-wide glitch-text'
             data-text='DEP THEAPY'
           >
             DEP THEAPY
@@ -82,7 +82,7 @@ export const Services = () => {
                 className='border-t border-[#C6B8A3] pt-8'
                 style={style}
               >
-                <h3 className='font-serif text-2xl mb-4'>{service.title}</h3>
+                <h3 className=' text-2xl mb-4'>{service.title}</h3>
                 <p className='text-lg text-[#F5F4F2]/80 mb-6 font-light'>
                   {service.description}
                 </p>

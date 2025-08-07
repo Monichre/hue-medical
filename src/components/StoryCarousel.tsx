@@ -85,7 +85,7 @@ export const StoryCarousel = () => {
           style={headingStyle}
         >
           <div>
-            <h2 className='font-serif font-bold text-4xl md:text-5xl leading-tight'>
+            <h2 className=' font-bold text-4xl md:text-5xl leading-tight'>
               Success Stories
             </h2>
             <div className='w-24 h-px bg-[#C6B8A3] mt-6'></div>
@@ -127,8 +127,8 @@ export const StoryCarousel = () => {
                   />
                 </div>
                 <div className='flex flex-col justify-center'>
-                  <h3 className='font-serif text-2xl mb-6'>{story.title}</h3>
-                  <blockquote className='font-serif italic text-xl leading-relaxed mb-8 text-[#F5F4F2]/90 transition-transform duration-700 ease-out'>
+                  <h3 className=' text-2xl mb-6'>{story.title}</h3>
+                  <blockquote className=' italic text-xl leading-relaxed mb-8 text-[#F5F4F2]/90 transition-transform duration-700 ease-out'>
                     "{story.quote}"
                   </blockquote>
                   <div>

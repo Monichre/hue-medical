@@ -32,7 +32,7 @@ export const MythFact = () => {
           style={headingStyle}
         >
           <h2
-            className='font-serif font-bold text-4xl md:text-5xl leading-tight tracking-wider glitch-text'
+            className=' font-bold text-4xl md:text-5xl leading-tight tracking-wider glitch-text'
             data-text='T H E L P A R T Y'
           >
             T H E L P A R T Y
@@ -58,9 +58,7 @@ export const MythFact = () => {
                   <div className='text-sm font-medium mb-4 tracking-wider'>
                     MYTH
                   </div>
-                  <div className='font-serif text-2xl relative z-10'>
-                    {item.myth}
-                  </div>
+                  <div className=' text-2xl relative z-10'>{item.myth}</div>
                   {index === 0 && (
                     <div className='absolute top-0 right-0 w-24 h-24 opacity-30'>
                       <img

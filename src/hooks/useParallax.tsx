@@ -1,12 +1,12 @@
 'use client'
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useState, RefObject} from 'react'
 interface ParallaxOptions {
   speed?: number
   direction?: 'vertical' | 'horizontal'
   easing?: number
 }
 export const useParallax = <T extends HTMLElement>(
-  ref: RefObject<T>,
+  ref: RefObject<T | null>,
   options: ParallaxOptions = {}
 ) => {
   const {speed = 0.5, direction = 'vertical', easing = 0.1} = options
@@ -52,7 +52,7 @@ export const useParallax = <T extends HTMLElement>(
   }
 }
 export const useFadeIn = <T extends HTMLElement>(
-  ref: RefObject<T>,
+  ref: RefObject<T | null>,
   options: {
     delay?: number
     duration?: number
