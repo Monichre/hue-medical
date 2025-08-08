@@ -34,9 +34,7 @@ export const MythFact = () => {
           <h2
             className=' font-bold text-4xl md:text-5xl leading-tight tracking-wider glitch-text'
             data-text='T H E L P A R T Y'
-          >
-            T H E L P A R T Y
-          </h2>
+          ></h2>
           <div className='w-24 h-px bg-[#C6B8A3] mx-auto mt-6 mb-8'></div>
           <p className='text-lg max-w-2xl mx-auto font-light'>
             Separating misconceptions from reality in modern mental healthcare.

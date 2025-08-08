@@ -1,6 +1,7 @@
 'use client'
 import React, {useRef} from 'react'
-import {useParallax, useFadeIn} from '../hooks/useParallax'
+import {useParallax, useFadeIn} from '../../hooks/useParallax'
+
 export const Services = () => {
   const bgImageRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)

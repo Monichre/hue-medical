@@ -27,7 +27,7 @@ const credentials = [
   },
 ]
 
-const AboutSection = () => {
+const MeetAngelica = () => {
   return (
     <section id='about' className='section-padding bg-background'>
       <div className='content-width gutter'>
@@ -138,4 +138,4 @@ const AboutSection = () => {
   )
 }
 
-export default AboutSection
+export default MeetAngelica
