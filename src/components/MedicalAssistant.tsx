@@ -4,20 +4,15 @@ import {useState, useRef, useEffect} from 'react'
 import {cn} from '@/lib/utils'
 import {
   Bot,
-  MessageSquare,
   Send,
   X,
   Calendar,
   User,
   Heart,
-  MessageCircle,
-  Phone,
   Clock,
-  MapPin,
-  Video,
   CheckCircle,
-  AlertCircle,
   Loader2,
+  Image as ImageIcon,
 } from 'lucide-react'
 import {motion, AnimatePresence} from 'framer-motion'
 import SiriOrb from '@/components/SiriOrb'
@@ -27,6 +22,7 @@ interface QuickAction {
   label: string
   icon: React.ReactNode
   action: string
+  disabled?: boolean
 }
 
 const quickActions: QuickAction[] = [
@@ -41,6 +37,7 @@ const quickActions: QuickAction[] = [
     label: 'Reschedule',
     icon: <Clock className='w-4 h-4' />,
     action: 'I need to reschedule my appointment',
+    disabled: true,
   },
   {
     id: 'symptoms',
@@ -53,6 +50,7 @@ const quickActions: QuickAction[] = [
     label: 'Update Information',
     icon: <User className='w-4 h-4' />,
     action: 'I need to update my information',
+    disabled: true,
   },
 ]
 
@@ -170,7 +168,7 @@ export function MedicalAssistant() {
     setInput(e.target.value)
   }
 
-  const renderMessage = (message: any) => {
+  const renderMessage = (message: {id: string; role: 'user' | 'assistant'; content: string; toolInvocations?: Array<any>}) => {
     const isUser = message.role === 'user'
     const isAssistant = message.role === 'assistant'
 
@@ -186,8 +184,8 @@ export function MedicalAssistant() {
         )}
       >
         {isAssistant && (
-          <div className='flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-sage-500 to-sage-600 flex items-center justify-center'>
-            <Bot className='w-4 h-4 text-white' />
+          <div className='flex-shrink-0 w-8 h-8 rounded-full border border-sage-200 bg-white flex items-center justify-center'>
+            <Bot className='w-4 h-4 text-sage-800' />
           </div>
         )}
 
@@ -195,8 +193,8 @@ export function MedicalAssistant() {
           className={cn(
             'max-w-[85%] rounded-xl px-4 py-3 text-sm',
             isUser
-              ? 'bg-gradient-to-br from-sage-600 to-sage-700 text-white ml-auto'
-              : 'bg-sage-800/50 backdrop-blur text-sage-100 border border-sage-700/30'
+              ? 'ml-auto text-sage-900 bg-white border border-sage-200 shadow-sm'
+              : 'text-sage-900 bg-white border border-sage-200 shadow-sm'
           )}
         >
           <div className='whitespace-pre-wrap'>{message.content}</div>
@@ -269,25 +267,25 @@ export function MedicalAssistant() {
             }}
             className='mb-4'
           >
-            <div className='flex flex-col w-96 h-[600px] bg-sage-900/95 backdrop-blur-xl rounded-2xl border border-sage-700/30 shadow-2xl shadow-black/20 overflow-hidden bg-[url("/48-cool-tone-spatial-gradient.jpg")] bg-cover bg-center'>
+            <div className='relative flex flex-col w-96 h-[600px] rounded-2xl overflow-hidden shadow-2xl shadow-black/20 border border-white/20 bg-[url("/48-cool-tone-spatial-gradient.jpg")] bg-cover bg-center'>
+              {/* Glass overlay for readability */}
+              <div className='absolute inset-0 bg-white/25 backdrop-blur-2xl backdrop-saturate-150' />
+              {/* Subtle horizontal lines */}
+              <div className='pointer-events-none absolute inset-0 opacity-10 mix-blend-overlay bg-[linear-gradient(to_bottom,rgba(0,0,0,0.15)_1px,transparent_1px)] bg-[length:100%_20px]' />
               {/* Header */}
-              <div className='flex items-center justify-between p-4 border-b border-sage-700/30 bg-gradient-to-r from-sage-800/50 to-sage-900/50'>
+              <div className='relative z-10 flex items-center justify-between px-4 py-3 border-b border-white/40 bg-white/60'>
                 <div className='flex items-center gap-3'>
-                  <div className='w-10 h-10 rounded-xl bg-gradient-to-br from-sage-500 to-sage-600 flex items-center justify-center'>
-                    <Bot className='w-5 h-5 text-white' />
+                  <div className='w-8 h-8 rounded-lg border border-white/70 bg-white flex items-center justify-center'>
+                    <ImageIcon className='w-4 h-4 text-sage-800' />
                   </div>
                   <div>
-                    <h3 className='font-semibold text-sage-100'>
-                      Hue Medical Assistant
-                    </h3>
-                    <p className='text-xs text-sage-300'>
-                      Healthcare scheduling & support
-                    </p>
+                    <h3 className='font-semibold text-sage-900 leading-none'>Hue Medical Assistant</h3>
+                    <p className='text-[11px] text-sage-700 mt-1'>Healthcare scheduling & support</p>
                   </div>
                 </div>
                 <button
                   onClick={toggleChat}
-                  className='p-2 rounded-lg text-sage-400 hover:bg-sage-700/50 hover:text-sage-100 transition-colors'
+                  className='p-2 rounded-md text-sage-800 hover:bg-white hover:text-sage-900 transition-colors'
                 >
                   <X className='w-5 h-5' />
                 </button>
@@ -296,7 +294,7 @@ export function MedicalAssistant() {
               {/* Messages */}
               <div
                 ref={messagesContainerRef}
-                className='flex-1 p-4 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-sage-600 scrollbar-track-sage-900'
+                className='relative z-10 flex-1 p-4 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-sage-300 scrollbar-track-transparent'
               >
                 {messages.length === 0 && (
                   <motion.div
@@ -305,13 +303,13 @@ export function MedicalAssistant() {
                     transition={{duration: 0.4, delay: 0.1}}
                     className='text-center py-8'
                   >
-                    <div className='w-16 h-16 rounded-full bg-gradient-to-br from-sage-500 to-sage-600 flex items-center justify-center mx-auto mb-4'>
-                      <Heart className='w-8 h-8 text-white' />
+                    <div className='w-16 h-16 rounded-full border border-sage-200 bg-white flex items-center justify-center mx-auto mb-4 shadow-sm'>
+                      <Heart className='w-7 h-7 text-sage-700' />
                     </div>
-                    <h4 className='text-sage-100 font-medium mb-2'>
+                    <h4 className='text-sage-900 font-medium mb-2'>
                       Welcome to Hue Medical
                     </h4>
-                    <p className='text-sage-300 text-sm mb-4'>
+                    <p className='text-sage-700 text-sm mb-4'>
                       I'm here to help with appointments, questions, and
                       healthcare guidance.
                     </p>
@@ -323,8 +321,14 @@ export function MedicalAssistant() {
                           initial={{opacity: 0, y: 10}}
                           animate={{opacity: 1, y: 0}}
                           transition={{duration: 0.3, delay: 0.2 + index * 0.1}}
-                          onClick={() => handleQuickAction(action.action)}
-                          className='flex items-center gap-2 p-3 text-xs bg-sage-800/30 border border-sage-700/30 rounded-lg hover:bg-sage-700/30 hover:border-sage-600/30 transition-colors text-sage-200'
+                          onClick={() => !action.disabled && handleQuickAction(action.action)}
+                          disabled={action.disabled}
+                          className={cn(
+                            'flex items-center gap-2 p-3 text-xs rounded-lg border transition-colors shadow-sm',
+                            action.disabled
+                              ? 'bg-white/70 border-sage-200 text-sage-400'
+                              : 'bg-white border-sage-200 text-sage-900 hover:bg-sage-50'
+                          )}
                         >
                           {action.icon}
                           <span>{action.label}</span>
@@ -345,14 +349,14 @@ export function MedicalAssistant() {
                     className='flex justify-start'
                   >
                     <div className='flex items-center gap-3'>
-                      <div className='flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-sage-500 to-sage-600 flex items-center justify-center'>
-                        <Bot className='w-4 h-4 text-white animate-pulse' />
+                      <div className='flex-shrink-0 w-8 h-8 rounded-full border border-sage-200 bg-white flex items-center justify-center'>
+                        <Bot className='w-4 h-4 text-sage-800 animate-pulse' />
                       </div>
-                      <div className='bg-sage-800/50 backdrop-blur rounded-xl px-4 py-3 border border-sage-700/30'>
+                      <div className='bg-white rounded-xl px-4 py-3 border border-sage-200 shadow-sm'>
                         <div className='flex items-center space-x-1'>
-                          <div className='w-2 h-2 bg-sage-400 rounded-full animate-bounce [animation-delay:-0.3s]'></div>
-                          <div className='w-2 h-2 bg-sage-400 rounded-full animate-bounce [animation-delay:-0.15s]'></div>
-                          <div className='w-2 h-2 bg-sage-400 rounded-full animate-bounce'></div>
+                          <div className='w-2 h-2 bg-sage-500 rounded-full animate-bounce [animation-delay:-0.3s]'></div>
+                          <div className='w-2 h-2 bg-sage-500 rounded-full animate-bounce [animation-delay:-0.15s]'></div>
+                          <div className='w-2 h-2 bg-sage-500 rounded-full animate-bounce'></div>
                         </div>
                       </div>
                     </div>
@@ -361,22 +365,19 @@ export function MedicalAssistant() {
               </div>
 
               {/* Input Form */}
-              <div className='p-4 border-t border-sage-700/30 bg-sage-800/20'>
-                <form
-                  onSubmit={handleFormSubmit}
-                  className='flex items-center gap-2'
-                >
+              <div className='relative z-10 p-3 border-t border-white/40 bg-white/60'>
+                <form onSubmit={handleFormSubmit} className='relative'>
                   <input
-                    className='flex-1 bg-sage-800/50 border border-sage-600/30 rounded-xl px-4 py-2.5 text-sm text-sage-100 placeholder-sage-400 focus:outline-none focus:ring-2 focus:ring-sage-500/50 focus:border-sage-500/50 transition-all'
+                    className='w-full pr-12 bg-white border border-sage-300 rounded-xl px-4 h-11 text-sm text-sage-900 placeholder-sage-500 focus:outline-none focus:ring-2 focus:ring-sage-300 focus:border-sage-400 transition-all'
                     value={input}
                     onChange={handleInputChange}
-                    placeholder='Ask about appointments, symptoms, or health questions...'
+                    placeholder='Ask about appointments, symptoms, or guidance...'
                     disabled={isLoading}
                   />
                   <button
                     type='submit'
                     disabled={isLoading || !input.trim()}
-                    className='p-2.5 rounded-xl bg-gradient-to-br from-sage-600 to-sage-700 text-white hover:from-sage-500 hover:to-sage-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg'
+                    className='absolute right-1.5 top-1.5 h-8 w-8 rounded-lg border border-sage-700 bg-sage-700 text-white hover:bg-sage-600 disabled:opacity-50 disabled:cursor-not-allowed grid place-items-center transition-colors'
                   >
                     {isLoading ? (
                       <Loader2 className='w-4 h-4 animate-spin' />
@@ -389,7 +390,7 @@ export function MedicalAssistant() {
                 {isLoading && (
                   <button
                     onClick={stop}
-                    className='mt-2 text-xs text-sage-400 hover:text-sage-300 transition-colors'
+                    className='mt-2 text-xs text-sage-700 hover:text-sage-900 transition-colors'
                   >
                     Stop generating
                   </button>
@@ -404,7 +405,7 @@ export function MedicalAssistant() {
       <motion.button
         onClick={toggleChat}
         className={cn(
-          'absolute bottom-10 right-10 p-2 bg-gradient-to-br from-sage-600 to-sage-700 rounded-full text-white shadow-xl hover:shadow-2xl hover:from-sage-500 hover:to-sage-600 focus:outline-none focus:ring-4 focus:ring-sage-500/30 transition-all duration-300 overflow-hidden',
+          'absolute bottom-10 right-10 p-2 rounded-full text-white shadow-xl focus:outline-none focus:ring-4 focus:ring-white/20 transition-all duration-300 overflow-hidden border border-white/15 bg-white/10 hover:bg-white/20',
           isOpen
             ? 'scale-95 opacity-0 pointer-events-none'
             : 'scale-100 opacity-100'
@@ -424,11 +425,8 @@ export function MedicalAssistant() {
           className='relative z-10'
         />
 
-        {/* Notification dot for new features */}
-        <div className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse z-20' />
-
-        {/* Pulse animation */}
-        <div className='absolute inset-0 rounded-full bg-sage-500 animate-ping opacity-20' />
+        {/* Subtle glow */}
+        <div className='absolute inset-0 rounded-full bg-white/20 blur-[2px] opacity-30 pointer-events-none' />
       </motion.button>
     </div>
   )

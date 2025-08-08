@@ -63,34 +63,61 @@
 'use client'
 import React, {useRef} from 'react'
 import {useParallax} from '../../hooks/useParallax'
-export const Hero = () => {
+import Image from 'next/image'
+import {motion, useScroll, useTransform} from 'motion/react'
+
+interface HeroProps {
+  parallaxEnabled?: boolean
+}
+
+export const Hero = ({parallaxEnabled = true}: HeroProps) => {
   const imageRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const {style: imageStyle} = useParallax(imageRef, {
     speed: -0.3,
+    enabled: parallaxEnabled,
   })
   const {style: contentStyle} = useParallax(contentRef, {
     speed: 0.1,
+    enabled: parallaxEnabled,
   })
   const {style: titleStyle} = useParallax(titleRef, {
     speed: 0.2,
+    enabled: parallaxEnabled,
   })
+
+  // Local scroll transforms for inner content (subtle lift)
+  const {scrollYProgress} = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const contentOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.8])
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -40])
   return (
-    <section className='relative h-screen w-full overflow-hidden'>
+    <motion.section
+      ref={sectionRef}
+      className='relative h-screen w-full overflow-hidden'
+    >
       <div
         ref={imageRef}
         className='absolute inset-0 bg-black'
         style={imageStyle}
       >
-        <img
-          src='https://uploadthingy.s3.us-west-1.amazonaws.com/n1rZoQ7TcnNSCpGr8fERyS/PNG_image.png'
+        <Image
+          src='/117.png'
+          height={1000}
+          width={1000}
           alt='Two people in conversation within an illuminated frame'
           className='w-full h-full object-cover transition-transform duration-700 ease-out'
         />
       </div>
       <div className='absolute inset-0 bg-gradient-to-b from-black/30 to-black/60'></div>
-      <div className='relative h-full w-full max-w-7xl mx-auto grid grid-cols-12 items-center px-6 md:px-12'>
+      <motion.div
+        className='relative h-full w-full max-w-7xl mx-auto grid grid-cols-12 items-center px-6 md:px-12'
+        style={{opacity: contentOpacity, y: contentY}}
+      >
         <div
           ref={contentRef}
           className='col-span-12 md:col-span-7 lg:col-span-6'
@@ -116,7 +143,7 @@ export const Hero = () => {
             </button>
           </div>
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   )
 }

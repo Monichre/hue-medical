@@ -4,7 +4,7 @@ import {useState, useEffect} from 'react'
 import Image from 'next/image'
 import {ClickRipple} from '@/components/ClickRipple'
 import {InteractiveGradient} from '@/components/InteractiveGradient'
-import {motion} from 'motion/react'
+import {motion, useScroll, useTransform} from 'motion/react'
 
 const topText = [
   {word: 'Launching', delay: 400},
@@ -39,6 +39,9 @@ interface LandingProps {
 
 export function Landing({onComplete}: LandingProps) {
   const [isMounted, setIsMounted] = useState(false)
+  // Scroll-driven exit while user scrolls away (optional subtle parallax)
+  const {scrollYProgress} = useScroll()
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.1], [1, 0])
 
   useEffect(() => {
     const timeoutId = setTimeout(() => setIsMounted(true), 500)
@@ -76,6 +79,7 @@ export function Landing({onComplete}: LandingProps) {
       <motion.svg
         className='absolute inset-0 w-full h-full'
         xmlns='http://www.w3.org/2000/svg'
+        style={{opacity: overlayOpacity}}
       >
         <defs>
           <pattern

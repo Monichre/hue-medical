@@ -4,15 +4,27 @@ interface ParallaxOptions {
   speed?: number
   direction?: 'vertical' | 'horizontal'
   easing?: number
+  enabled?: boolean
 }
 export const useParallax = <T extends HTMLElement>(
   ref: RefObject<T | null>,
   options: ParallaxOptions = {}
 ) => {
-  const {speed = 0.5, direction = 'vertical', easing = 0.1} = options
+  const {
+    speed = 0.5,
+    direction = 'vertical',
+    easing = 0.1,
+    enabled = true,
+  } = options
   const [offset, setOffset] = useState(0)
   const [inView, setInView] = useState(false)
+  const tickingRef = React.useRef(false)
   useEffect(() => {
+    if (!enabled) {
+      setOffset(0)
+      setInView(true)
+      return
+    }
     const handleScroll = () => {
       if (!ref.current) return
       const rect = ref.current.getBoundingClientRect()
@@ -25,7 +37,14 @@ export const useParallax = <T extends HTMLElement>(
           (windowHeight - rect.top) / (windowHeight + rect.height)
         // Apply easing to make movement more natural
         const easedPosition = Math.pow(scrollPosition, easing)
-        setOffset(easedPosition * speed * 100)
+        const nextOffset = easedPosition * speed * 100
+        if (!tickingRef.current) {
+          tickingRef.current = true
+          requestAnimationFrame(() => {
+            setOffset(nextOffset)
+            tickingRef.current = false
+          })
+        }
       } else {
         setInView(false)
       }
@@ -37,7 +56,7 @@ export const useParallax = <T extends HTMLElement>(
     return () => {
       window.removeEventListener('scroll', handleScroll)
     }
-  }, [ref, speed, direction, easing])
+  }, [ref, speed, direction, easing, enabled])
   const style = {
     transform:
       direction === 'vertical'

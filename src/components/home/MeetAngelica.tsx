@@ -33,7 +33,7 @@ const MeetAngelica = () => {
       <div className='content-width gutter'>
         <div className='grid grid-cols-1 lg:grid-cols-3 gap-16 items-start'>
           {/* Main Bio */}
-          <div className='lg:col-span-2'>
+          <div className='lg:col-span-2' data-animate='angelica-text'>
             <div className='mb-8'>
               <h2 className='font-display text-4xl lg:text-5xl font-bold text-foreground mb-6'>
                 Meet
@@ -48,6 +48,14 @@ const MeetAngelica = () => {
               <p className='text-lg text-foreground/80 font-medium mb-4'>
                 Certified Nurse Practitioner – Psychiatry & Addiction Medicine
               </p>
+            </div>
+
+            <div className='mb-8' data-animate='angelica-image'>
+              <img
+                src='/19.png'
+                alt='Angelica portrait'
+                className='w-full h-[400px] object-cover rounded-lg shadow-editorial'
+              />
             </div>
 
             <div className='prose prose-lg max-w-none text-foreground/80 space-y-6'>

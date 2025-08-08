@@ -3,6 +3,7 @@
 ## Key Market Players - MAT Providers
 
 ### Major Healthcare Systems
+
 1. **Associated Clinic of Psychology (ACP)** - acp-mn.com
    - Offers MAT clinic services
    - Outpatient MAT with intensive therapy programs
@@ -22,6 +23,7 @@
    - Buprenorphine therapy
 
 ### Specialized MAT Providers
+
 1. **Community Medical Services** - Minneapolis location
    - Same-day intakes, walk-ins welcome
    - Judgment-free approach
@@ -41,6 +43,7 @@
    - Same-day prescriptions
 
 ### Rural/Regional Providers
+
 1. **Alomere Health** - Alexandria
    - Certified physicians for opioid addiction
    - Rural market focus
@@ -48,6 +51,7 @@
 ## Bilingual Mental Health Providers
 
 ### Spanish-Speaking Services
+
 1. **Canvas Health**
    - Services in English, Spanish, Somali, and Hmong
    - Multiple language barriers addressed
@@ -66,35 +70,39 @@
    - Founded by Brenna Batres
 
 ### Other Language Services
+
 1. **Canvas Health** - Hmong services
 2. **Insights Psychology** - Hindi & Urdu services
 
 ## Market Trends & Opportunities
 
 ### Government Support
+
 - Minnesota DHS supports FDA-approved MAT medications
 - Policy statements encouraging evidence-based treatment
 - TOWN (Tackling Overdose with Networks) initiative
 
 ### Service Gaps Identified
+
 1. **Rural Access** - Limited MAT providers in rural areas
 2. **Bilingual Services** - High demand, limited specialized providers
 3. **Integrated Care** - Need for combined mental health and addiction treatment
 4. **School-Based Services** - Underserved market for adolescent behavioral health
 
 ### Innovation Trends
+
 1. **Telehealth/Online Services** - Growing acceptance post-COVID
 2. **Same-Day Access** - Rapid intake models gaining popularity
 3. **Integrated Care Models** - Combining primary care with behavioral health
-4. **Cultural Competency** - Increasing focus on culturally sensitive care
-
-
+4. **Cultural Competency** - Increasing focus on culturally sensiticare
 
 ## Competitive Web Presence Analysis
 
 ### Associated Clinic of Psychology (ACP)
+
 **Website:** acp-mn.com/mental-health-services/psychiatrist-mn/mat/
 **Strengths:**
+
 - Professional, clean design with high-quality imagery
 - Clear service descriptions and treatment explanations
 - Comprehensive insurance coverage information
@@ -104,14 +112,17 @@
 - Career opportunities section
 
 **Services Highlighted:**
+
 - MAT with intensive therapy program
 - Individual therapy
 - DBT Substance Abuse Disorder program
 - Insurance acceptance (Medicare, Medical Assistance, major insurers)
 
 ### Raíces Sagradas Community Mental Health
+
 **Website:** raicessagradas.org
 **Strengths:**
+
 - Strong cultural competency messaging
 - Bilingual website (English/Spanish toggle)
 - Compelling mission-driven narrative
@@ -121,6 +132,7 @@
 - Community partnership focus
 
 **Unique Positioning:**
+
 - Church-based origins with spiritual integration
 - Immigration psychological evaluations
 - Community training programs
@@ -128,8 +140,10 @@
 - Health equity focus
 
 ### ESPERANZA Mental Health Services
+
 **Website:** esperanzamhs.com
 **Strengths:**
+
 - Beautiful, calming visual design
 - Strong emotional connection in messaging
 - Clear bilingual positioning
@@ -139,6 +153,7 @@
 - Hope-centered messaging
 
 **Key Messaging:**
+
 - "If you are here it means you have hope"
 - Multiculturalism as strength
 - Intergenerational healing focus
@@ -146,17 +161,18 @@
 
 ## Digital Strategy Gaps Identified
 
-### Underserved Opportunities for Hue Medical:
+### Underserved Opportunities for Hue Medical
+
 1. **MAT + Bilingual Combination** - No major competitor combines specialized MAT services with strong bilingual positioning
 2. **School-Based Services** - Limited digital presence for adolescent behavioral health
 3. **Telehealth MAT** - Opportunity to compete with Bicycle Health's online model
 4. **Community Partnerships** - Bridge between healthcare systems and community organizations
 5. **Professional Credibility** - Nurse practitioner expertise in addiction medicine not well-represented online
 
-### Best Practices to Adopt:
+### Best Practices to Adopt
+
 1. **Professional Design** (from ACP) - Clean, medical-grade appearance
 2. **Cultural Messaging** (from Raíces Sagradas) - Deep community connection
 3. **Emotional Connection** (from ESPERANZA) - Hope-centered, personal approach
 4. **Bilingual Integration** - Seamless Spanish/English experience
 5. **Clear Service Differentiation** - MAT specialization with cultural competency
-

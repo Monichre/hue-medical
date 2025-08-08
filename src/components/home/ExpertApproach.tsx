@@ -59,7 +59,7 @@ export const ExpertApproach = () => {
       className='section-padding bg-gradient-to-b from-background to-muted'
     >
       <div className='content-width gutter'>
-        <div className='text-center mb-16'>
+        <div className='text-center mb-16' data-animate='expert-text'>
           <h2 className='font-display text-4xl lg:text-6xl font-bold text-foreground mb-6'>
             Expert Care,
             <span className='font-accent italic text-primary'>
@@ -98,7 +98,7 @@ export const ExpertApproach = () => {
           </div>
 
           {/* Image */}
-          <div className='relative'>
+          <div className='relative' data-animate='expert-image'>
             <img
               src='/16.png'
               alt='Modern artistic portrait representing compassionate care'

@@ -148,9 +148,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' suppressHydrationWarning>
+      {/* bg-gradient-to-br from-sage-900 via-black to-sage-800  */}
       <body
         className={cn(
-          'min-h-screen bg-gradient-to-br from-sage-900 via-black to-sage-800 text-sage-100 font-primary relative',
+          'min-h-screen text-sage-100 font-primary relative',
           `${oswald.variable} ${leagueSpartan.variable} ${nunitoSans.variable} ${robotoCondensed.variable} ${nobile.variable} ${inter.variable} ${space_mono.variable} ${poppins.variable} ${roboto.variable} ${robotoSlab.variable} ${rubik.variable}  ${lora.variable} antialiased`
         )}
       >

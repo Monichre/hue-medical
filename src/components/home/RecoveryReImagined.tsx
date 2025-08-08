@@ -24,7 +24,7 @@ export const RecoveryReImagined = () => {
       className='py-24 md:py-32 px-6 md:px-12 overflow-hidden'
     >
       <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center'>
-        <div ref={textRef} style={textStyle}>
+        <div ref={textRef} style={textStyle} data-animate='recovery-text'>
           <h2 className=' font-bold text-4xl md:text-5xl leading-tight'>
             Recovery, Re-imagined.
           </h2>
@@ -56,6 +56,7 @@ export const RecoveryReImagined = () => {
             ref={imageRef}
             className='relative overflow-hidden'
             style={imageStyle}
+            data-animate='recovery-image'
           >
             <img
               src='/14.png'

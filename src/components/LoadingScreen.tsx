@@ -5,9 +5,10 @@ import {Landing} from '@/components/Landing'
 
 interface LoadingScreenProps {
   children: React.ReactNode
+  onIntroComplete?: () => void
 }
 
-export function LoadingScreen({children}: LoadingScreenProps) {
+export function LoadingScreen({children, onIntroComplete}: LoadingScreenProps) {
   const [isLoading, setIsLoading] = useState(true)
   const [isTransitioning, setIsTransitioning] = useState(false)
 
@@ -17,6 +18,7 @@ export function LoadingScreen({children}: LoadingScreenProps) {
     setTimeout(() => {
       setIsLoading(false)
       setIsTransitioning(false)
+      onIntroComplete?.()
     }, 800) // Match the CSS transition duration
   }
 
