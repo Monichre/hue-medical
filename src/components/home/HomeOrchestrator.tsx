@@ -134,7 +134,7 @@ export function HomeOrchestrator({start = false}: HomeOrchestratorProps) {
       <section
         ref={recRef}
         aria-label='Recovery ReImagined'
-        className='relative z-[30] -mt-64 md:-mt-80 lg:-mt-[28rem] md:-ml-24 lg:-ml-48 md:scale-[0.92] lg:scale-[0.9]'
+        className='relative z-[30]  md:-mt-80 lg:-mt-[28rem] md:-ml-24 lg:-ml-48 md:scale-[0.92] lg:scale-[0.9]'
       >
         <RecoveryReImagined />
       </section>
@@ -142,7 +142,7 @@ export function HomeOrchestrator({start = false}: HomeOrchestratorProps) {
       <section
         ref={meetRef}
         aria-label='Meet Angelica'
-        className='relative z-[20] -mt-64 md:-mt-80 lg:-mt-[28rem] md:ml-24 lg:ml-48 md:scale-[0.92] lg:scale-[0.9]'
+        className='relative z-[20]  md:-mt-80 lg:-mt-[28rem] md:ml-24 lg:ml-48 md:scale-[0.92] lg:scale-[0.9]'
       >
         <MeetAngelica />
       </section>
@@ -150,7 +150,7 @@ export function HomeOrchestrator({start = false}: HomeOrchestratorProps) {
       <section
         ref={expertRef}
         aria-label='Expert Approach'
-        className='relative z-[10] -mt-64 md:-mt-80 lg:-mt-[28rem] md:-ml-16 lg:-ml-32 md:scale-[0.94] lg:scale-[0.92]'
+        className='relative z-[10] md:-mt-80 lg:-mt-[28rem] md:-ml-16 lg:-ml-32 md:scale-[0.94] lg:scale-[0.92]'
       >
         <ExpertApproach />
       </section>

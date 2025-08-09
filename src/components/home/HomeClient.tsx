@@ -20,7 +20,7 @@ export function HomeClient() {
       <Navbar />
       <main>
         <HomeOrchestrator start={introDone} />
-        <ShowContentAnimator />
+        {/* <ShowContentAnimator /> */}
         <Services />
         <BeginYourJourney />
         <ExpertQA />

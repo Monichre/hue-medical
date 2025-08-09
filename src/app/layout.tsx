@@ -2,7 +2,6 @@ import type {Metadata} from 'next'
 import {
   Geist,
   Geist_Mono,
-  League_Gothic,
   League_Spartan,
   Nunito_Sans,
   Roboto_Condensed,
@@ -34,11 +33,6 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-
-const leagueGothic = League_Gothic({
-  variable: '--font-league-gothic',
   subsets: ['latin'],
 })
 
