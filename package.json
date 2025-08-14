@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
+    "dev:with-cms": "bcms --pull types --lng ts && next dev",
     "build": "next build",
+    "build:with-cms": "bcms --pull types --lng ts && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "bcms:pull": "bcms --pull types --lng ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.1",
@@ -26,6 +29,11 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@react-email/components": "^0.5.0",
     "@react-email/render": "^1.2.0",
+    "@thebcms/cli": "^1.4.0",
+    "@thebcms/client": "^1.5.5",
+    "@thebcms/components-react": "^2.0.0",
+    "@thebcms/types": "^1.3.0",
+    "@thebcms/utils": "^1.1.0",
     "ai": "^5.0.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

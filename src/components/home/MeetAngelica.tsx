@@ -29,28 +29,32 @@ const credentials = [
 
 const MeetAngelica = () => {
   return (
-    <section id='about' className='section-padding bg-background'>
+    <section
+      id='about'
+      className='section-padding'
+      style={{backgroundColor: 'transparent', position: 'relative', zIndex: 15}}
+    >
       <div className='content-width gutter'>
         <div className='grid grid-cols-1 lg:grid-cols-3 gap-16 items-start'>
           {/* Main Bio */}
           <div className='lg:col-span-2'>
             <div className='mb-8'>
-              <h2 className='font-display text-4xl lg:text-5xl font-bold text-foreground mb-6'>
+              <h2 className='font-display text-4xl lg:text-5xl font-bold text-[#F5F4F2] mb-6'>
                 Meet
-                <span className='font-accent italic text-primary'>
+                <span className='font-accent italic text-[#C6B8A3]'>
                   {' '}
                   Angelica
                 </span>
               </h2>
-              <h3 className='text-xl text-secondary font-medium mb-6'>
+              <h3 className='text-xl text-[#C6B8A3] font-medium mb-6'>
                 Angelica Pineiro-Stoltz, APRN, MSN, FNP-C
               </h3>
-              <p className='text-lg text-foreground/80 font-medium mb-4'>
+              <p className='text-lg text-[#F5F4F2]/90 font-medium mb-4'>
                 Certified Nurse Practitioner – Psychiatry & Addiction Medicine
               </p>
             </div>
 
-            <div className='prose prose-lg max-w-none text-foreground/80 space-y-6'>
+            <div className='prose prose-lg max-w-none text-[#F5F4F2]/80 space-y-6'>
               <p>
                 Angelica Pineiro-Stoltz doesn't just work in mental health—she
                 lives it, breathes it, and builds systems around it. As the
@@ -98,18 +102,21 @@ const MeetAngelica = () => {
           {/* Credentials Sidebar */}
           <div className='space-y-6'>
             {credentials.map((section, index) => (
-              <Card key={index} className='bg-muted border-border/20'>
+              <Card
+                key={index}
+                className='bg-black/20 border-[#C6B8A3]/30 backdrop-blur-sm'
+              >
                 <CardContent className='p-6'>
-                  <h4 className='font-display text-lg font-bold text-foreground mb-4'>
+                  <h4 className='font-display text-lg font-bold text-[#F5F4F2] mb-4'>
                     {section.title}
                   </h4>
                   <ul className='space-y-2'>
                     {section.items.map((item, idx) => (
                       <li
                         key={idx}
-                        className='text-sm text-foreground/70 flex items-start'
+                        className='text-sm text-[#F5F4F2]/80 flex items-start'
                       >
-                        <div className='w-1 h-1 bg-secondary rounded-full mt-2 mr-3 flex-shrink-0' />
+                        <div className='w-1 h-1 bg-[#C6B8A3] rounded-full mt-2 mr-3 flex-shrink-0' />
                         {item}
                       </li>
                     ))}
@@ -118,12 +125,12 @@ const MeetAngelica = () => {
               </Card>
             ))}
 
-            <Card className='bg-primary/5 border-primary/20'>
+            <Card className='bg-black/20 border-[#1C3B30]/30 backdrop-blur-sm'>
               <CardContent className='p-6'>
-                <h4 className='font-display text-lg font-bold text-foreground mb-3'>
+                <h4 className='font-display text-lg font-bold text-[#F5F4F2] mb-3'>
                   Experience Highlights
                 </h4>
-                <p className='text-sm text-foreground/70 leading-relaxed'>
+                <p className='text-sm text-[#F5F4F2]/80 leading-relaxed'>
                   Diverse clinical experience spanning large behavioral health
                   organizations, rural treatment programs, community detox
                   centers in partnership with the American Indian Community, and

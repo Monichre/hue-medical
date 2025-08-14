@@ -1,8 +1,7 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
-
 
 :root {
   /* --radius: 0.625rem;
@@ -60,58 +59,66 @@
   --radius: 0.5rem;
 
   /* LOVABLE */
-    /* Hue Medical - Vogue-inspired palette */
-    --background: 36 8% 96%; /* Porcelain White #F5F4F2 */
-    --foreground: 0 0% 4%; /* Ink Black #0A0A0A */
+  /* Hue Medical - Vogue-inspired palette */
+  --background: 36 8% 96%; /* Porcelain White #F5F4F2 */
+  --foreground: 0 0% 4%; /* Ink Black #0A0A0A */
 
-    --card: 36 8% 96%;
-    --card-foreground: 0 0% 4%;
+  --card: 36 8% 96%;
+  --card-foreground: 0 0% 4%;
 
-    --popover: 36 8% 96%;
-    --popover-foreground: 0 0% 4%;
+  --popover: 36 8% 96%;
+  --popover-foreground: 0 0% 4%;
 
-    --primary: 162 30% 16%; /* Evergreen #1C3B30 */
-    --primary-foreground: 36 8% 96%;
+  --primary: 162 30% 16%; /* Evergreen #1C3B30 */
+  --primary-foreground: 36 8% 96%;
 
-    --secondary: 30 15% 70%; /* Rich Taupe #C6B8A3 */
-    --secondary-foreground: 0 0% 4%;
+  --secondary: 30 15% 70%; /* Rich Taupe #C6B8A3 */
+  --secondary-foreground: 0 0% 4%;
 
-    --muted: 20 15% 85%; /* Soft Rose #E8D8D4 */
-    --muted-foreground: 0 0% 35%;
+  --muted: 20 15% 85%; /* Soft Rose #E8D8D4 */
+  --muted-foreground: 0 0% 35%;
 
-    --accent: 162 30% 16%;
-    --accent-foreground: 36 8% 96%;
+  --accent: 162 30% 16%;
+  --accent-foreground: 36 8% 96%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 36 8% 96%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 36 8% 96%;
 
-    --border: 30 15% 70%;
-    --input: 30 15% 70%;
-    --ring: 162 30% 16%;
+  --border: 30 15% 70%;
+  --input: 30 15% 70%;
+  --ring: 162 30% 16%;
 
-    --radius: 0.5rem;
+  --radius: 0.5rem;
 
-    /* Typography scale */
-    --font-display: 'Playfair Display', serif;
-    --font-body: 'Inter', sans-serif;
-    --font-accent: 'Playfair Display', serif;
+  /* Typography scale */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-accent: 'Playfair Display', serif;
 
-    /* Editorial spacing */
-    --section-padding: 8rem;
-    --content-width: 1200px;
-    --gutter: 2rem;
+  /* Editorial spacing */
+  --section-padding: 8rem;
+  --content-width: 1200px;
+  --gutter: 2rem;
 
-    /* Gradients for luxury feel */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
-    --gradient-accent: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
-    
-    /* Shadows for depth */
-    --shadow-editorial: 0 20px 60px -10px hsl(var(--foreground) / 0.1);
-    --shadow-card: 0 4px 20px hsl(var(--foreground) / 0.08);
+  /* Gradients for luxury feel */
+  --gradient-hero: linear-gradient(
+    135deg,
+    hsl(var(--background)) 0%,
+    hsl(var(--muted)) 100%
+  );
+  --gradient-accent: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--secondary)) 100%
+  );
 
-    /* Animation */
-    --transition-editorial: all 0.2s ease-out;
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Shadows for depth */
+  --shadow-editorial: 0 20px 60px -10px hsl(var(--foreground) / 0.1);
+  --shadow-card: 0 4px 20px hsl(var(--foreground) / 0.08);
+
+  /* Animation */
+  --transition-editorial: all 0.2s ease-out;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dark {
@@ -166,52 +173,57 @@
   --input: 217.2 32.6% 17.5%;
   --ring: 212.7 26.8% 83.9%;
 
-
   /* LOVABLE */
-      /* Luxury dark theme - Vogue noir aesthetic */
-      --background: 0 0% 8%; /* Rich Black #141414 */
-      --foreground: 36 8% 96%; /* Porcelain White #F5F4F2 */
-  
-      --card: 0 0% 12%; /* Charcoal #1F1F1F */
-      --card-foreground: 36 8% 96%;
-  
-      --popover: 0 0% 12%;
-      --popover-foreground: 36 8% 96%;
-  
-      --primary: 162 30% 24%; /* Deeper Evergreen #2A5040 */
-      --primary-foreground: 36 8% 96%;
-  
-      --secondary: 30 15% 25%; /* Dark Taupe #4A453E */
-      --secondary-foreground: 36 8% 96%;
-  
-      --muted: 0 0% 16%; /* Soft Charcoal #292929 */
-      --muted-foreground: 30 15% 70%;
-  
-      --accent: 162 30% 24%;
-      --accent-foreground: 36 8% 96%;
-  
-      --destructive: 0 84% 60%;
-      --destructive-foreground: 36 8% 96%;
-  
-      --border: 0 0% 20%; /* Subtle border #333333 */
-      --input: 0 0% 16%;
-      --ring: 162 30% 24%;
-  
-      /* Dark theme gradients */
-      --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
-      --gradient-accent: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
-      
-      /* Dark theme shadows */
-      --shadow-editorial: 0 20px 60px -10px hsl(0 0% 0% / 0.3);
-      --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.2);
-  
+  /* Luxury dark theme - Vogue noir aesthetic */
+  --background: 0 0% 8%; /* Rich Black #141414 */
+  --foreground: 36 8% 96%; /* Porcelain White #F5F4F2 */
+
+  --card: 0 0% 12%; /* Charcoal #1F1F1F */
+  --card-foreground: 36 8% 96%;
+
+  --popover: 0 0% 12%;
+  --popover-foreground: 36 8% 96%;
+
+  --primary: 162 30% 24%; /* Deeper Evergreen #2A5040 */
+  --primary-foreground: 36 8% 96%;
+
+  --secondary: 30 15% 25%; /* Dark Taupe #4A453E */
+  --secondary-foreground: 36 8% 96%;
+
+  --muted: 0 0% 16%; /* Soft Charcoal #292929 */
+  --muted-foreground: 30 15% 70%;
+
+  --accent: 162 30% 24%;
+  --accent-foreground: 36 8% 96%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 36 8% 96%;
+
+  --border: 0 0% 20%; /* Subtle border #333333 */
+  --input: 0 0% 16%;
+  --ring: 162 30% 24%;
+
+  /* Dark theme gradients */
+  --gradient-hero: linear-gradient(
+    135deg,
+    hsl(var(--background)) 0%,
+    hsl(var(--muted)) 100%
+  );
+  --gradient-accent: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--secondary)) 100%
+  );
+
+  /* Dark theme shadows */
+  --shadow-editorial: 0 20px 60px -10px hsl(0 0% 0% / 0.3);
+  --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
-  
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -326,7 +338,6 @@
       opacity: 0.8;
     }
   }
-
 }
 /* Loading screen transition animations */
 .transition-opacity {
@@ -341,11 +352,11 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-
 body,
 p {
   font-family: var(--font-roboto-condensed);
   font-weight: 400;
+  color: black;
 }
 
 h1,
@@ -358,9 +369,8 @@ h6 {
   font-family: var(--font-nobile);
   font-weight: 500;
   font-style: normal;
+  color: black;
 }
-
-
 
 /* Utility classes for new components */
 .center {
@@ -423,7 +433,7 @@ h6 {
 }
 
 .text-decoration::after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -4px;
   left: 0;
@@ -454,7 +464,6 @@ h6 {
   pointer-events: none;
   animation: click-pulse-glow 1s ease-out forwards;
 }
-
 
 /* LOVABLE */
 /* Editorial layout utilities */

@@ -22,25 +22,26 @@ export const RecoveryReImagined = () => {
     <section
       id='about'
       className='py-24 md:py-32 px-6 md:px-12 overflow-hidden'
+      style={{backgroundColor: 'transparent', position: 'relative', zIndex: 15}}
     >
       <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center'>
         <div ref={textRef} style={textStyle}>
-          <h2 className=' font-bold text-4xl md:text-5xl leading-tight'>
+          <h2 className='font-bold text-4xl md:text-5xl leading-tight text-[#F5F4F2]'>
             Recovery, Re-imagined.
           </h2>
           <div className='w-24 h-px bg-[#C6B8A3] mt-6 mb-8'></div>
-          <p className='text-lg leading-relaxed mb-6 font-light'>
+          <p className='text-lg leading-relaxed mb-6 font-light text-[#F5F4F2]'>
             Our clinicians combine medication-assisted treatment with
             evidence-based therapy to help you reclaim your story.
           </p>
-          <p className='text-lg leading-relaxed mb-8 font-light'>
+          <p className='text-lg leading-relaxed mb-8 font-light text-[#F5F4F2]'>
             At Hue Medical, we believe that healing should be as beautiful as it
             is effective. Our approach integrates the latest clinical research
             with an environment designed to soothe, inspire, and elevate.
           </p>
           <a
             href='#services'
-            className='inline-flex items-center text-[#1C3B30] font-medium hover:underline transition-all duration-300 hover:translate-x-1'
+            className='inline-flex items-center text-[#C6B8A3] font-medium hover:underline transition-all duration-300 hover:translate-x-1'
           >
             Discover our approach
             <span className='ml-2 transition-transform duration-300'>→</span>

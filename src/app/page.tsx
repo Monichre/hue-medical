@@ -20,15 +20,17 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <RecoveryReImagined />
-        <MeetAngelica />
-        <ExpertApproach />
-        <Services />
-        <BeginYourJourney />
-        <ExpertQA />
-        <MythFact />
+        <div className='h-full w-full bg-white relative z-30'>
+          <RecoveryReImagined />
+          <MeetAngelica />
+          <ExpertApproach />
+          {/* <Services /> */}
+          {/* <BeginYourJourney /> */}
+          {/* <ExpertQA /> */}
+          <MythFact />
 
-        <BookingForm />
+          <BookingForm />
+        </div>
       </main>
       <Footer />
 
