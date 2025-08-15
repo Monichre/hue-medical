@@ -1,4 +1,3 @@
-import type {Metadata} from 'next'
 import {
   Geist,
   Geist_Mono,
@@ -108,7 +107,7 @@ const lora = Lora({
   weight: ['400', '500', '700'],
 })
 
-export const metadata: Metadata = {
+export const metadata = {
   title: {
     template: '%s | Hue Medical',
     default: 'Hue Medical - Mental Health & Addiction Management',

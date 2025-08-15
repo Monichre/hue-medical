@@ -1,7 +1,6 @@
 import { openai } from "@ai-sdk/openai"
 import { streamText, tool } from "ai"
 import { z } from "zod"
-import { healthcareMemory } from "@/lib/mem0"
 
 export const runtime = "edge"
 
@@ -24,6 +23,7 @@ const memoryTools = {
     } ),
     execute: async ( { patientId, patientInfo } ) => {
       try {
+        const { healthcareMemory } = await import("../../../lib/mem0.ts")
         const result = await healthcareMemory.storePatientInfo( patientId, patientInfo )
         return {
           success: true,
@@ -48,6 +48,7 @@ const memoryTools = {
     } ),
     execute: async ( { patientId, query } ) => {
       try {
+        const { healthcareMemory } = await import("../../../lib/mem0.ts")
         const memories = await healthcareMemory.getPatientMemories( patientId, query )
         return {
           success: true,
@@ -84,6 +85,7 @@ const memoryTools = {
     } ),
     execute: async ( { patientId, preferences } ) => {
       try {
+        const { healthcareMemory } = await import("../../../lib/mem0.ts")
         const result = await healthcareMemory.storePatientPreferences( patientId, preferences )
         return {
           success: true,
@@ -117,6 +119,7 @@ const memoryTools = {
     } ),
     execute: async ( { patientId, appointment } ) => {
       try {
+        const { healthcareMemory } = await import("../../../lib/mem0.ts")
         const result = await healthcareMemory.storeAppointmentHistory( patientId, appointment )
         return {
           success: true,
@@ -223,6 +226,7 @@ const appointmentTools = {
       try {
         // Store patient information in memory
         const patientId = patientInfo.email // Use email as patient ID
+        const { healthcareMemory } = await import("../../../lib/mem0.ts")
         await healthcareMemory.storePatientInfo( patientId, patientInfo )
 
         // Store appointment in history
@@ -277,6 +281,7 @@ const appointmentTools = {
     } ),
     execute: async ( { appointmentId, cancellationReason, requestReschedule, patientEmail } ) => {
       try {
+        const { healthcareMemory } = await import("../../../lib/mem0.ts")
         // Update appointment status in memory
         await healthcareMemory.storeAppointmentHistory( patientEmail, {
           appointmentId,

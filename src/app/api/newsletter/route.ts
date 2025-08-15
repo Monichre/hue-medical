@@ -1,9 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
-import NewsletterSignupEmail from '@/emails/newsletter-signup'
+import NewsletterSignupEmail from '../../../emails/newsletter-signup.tsx'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Resend client is instantiated lazily inside handlers to avoid build-time env requirements
 
 const newsletterSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -17,7 +16,7 @@ const newsletterSchema = z.object({
 // Simple in-memory storage for demo - replace with database in production
 const subscribers = new Map<string, any>()
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
     const body = await req.json()
     
@@ -25,13 +24,13 @@ export async function POST(req: NextRequest) {
     const validationResult = newsletterSchema.safeParse(body)
     
     if (!validationResult.success) {
-      return NextResponse.json(
-        { 
+      return new Response(
+        JSON.stringify({ 
           success: false, 
           error: 'Invalid form data',
           details: validationResult.error.issues
-        },
-        { status: 400 }
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
@@ -47,19 +46,22 @@ export async function POST(req: NextRequest) {
     // Check for required environment variables
     if (!process.env.RESEND_API_KEY) {
       console.error('RESEND_API_KEY is not configured')
-      return NextResponse.json(
-        { success: false, error: 'Newsletter service not configured' },
-        { status: 500 }
+      return new Response(
+        JSON.stringify({ success: false, error: 'Newsletter service not configured' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
     // Check if email already exists
     if (subscribers.has(email.toLowerCase())) {
-      return NextResponse.json({
-        success: true,
-        message: 'You are already subscribed to our updates!',
-        alreadySubscribed: true
-      })
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message: 'You are already subscribed to our updates!',
+          alreadySubscribed: true
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      )
     }
 
     const timestamp = new Date().toISOString()
@@ -79,6 +81,8 @@ export async function POST(req: NextRequest) {
     subscribers.set(email.toLowerCase(), subscriberData)
 
     // Send welcome email
+    const resend = new Resend(process.env.RESEND_API_KEY || 'DUMMY')
+
     const emailResponse = await resend.emails.send({
       from: 'Hue Medical <noreply@hue-medical.com>', // Update with your verified domain
       to: [email],
@@ -102,18 +106,19 @@ export async function POST(req: NextRequest) {
       ]
     })
 
-    if (emailResponse.error) {
-      console.error('Failed to send welcome email:', emailResponse.error)
+    if ((emailResponse as any).error) {
+      console.error('Failed to send welcome email:', (emailResponse as any).error)
       // Remove from subscribers since email failed
       subscribers.delete(email.toLowerCase())
-      return NextResponse.json(
-        { success: false, error: 'Failed to send welcome email. Please try again.' },
-        { status: 500 }
+      return new Response(
+        JSON.stringify({ success: false, error: 'Failed to send welcome email. Please try again.' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
     // Send notification to team
     try {
+      const resend = new Resend(process.env.RESEND_API_KEY || 'DUMMY')
       const teamNotification = await resend.emails.send({
         from: 'Hue Medical Newsletter <noreply@hue-medical.com>',
         to: [process.env.NEWSLETTER_NOTIFICATION_EMAIL || 'team@hue-medical.com'],
@@ -146,38 +151,41 @@ export async function POST(req: NextRequest) {
       console.error('Failed to send team notification:', notificationError)
     }
 
-    return NextResponse.json({
-      success: true,
-      message: isWaitlist 
-        ? 'You\'ve been added to our waitlist! We\'ll notify you when we launch.'
-        : 'Welcome to Hue Medical! Check your email for a confirmation message.',
-      messageId: emailResponse.data?.id,
-      subscriberCount: subscribers.size,
-      isWaitlist
-    })
+    return new Response(
+      JSON.stringify({
+        success: true,
+        message: isWaitlist 
+          ? 'You\'ve been added to our waitlist! We\'ll notify you when we launch.'
+          : 'Welcome to Hue Medical! Check your email for a confirmation message.',
+        messageId: (emailResponse as any).data?.id,
+        subscriberCount: subscribers.size,
+        isWaitlist
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    )
 
   } catch (error) {
     console.error('Newsletter signup error:', error)
-    return NextResponse.json(
-      { 
+    return new Response(
+      JSON.stringify({ 
         success: false, 
         error: 'An unexpected error occurred. Please try again later.' 
-      },
-      { status: 500 }
+      }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
     )
   }
 }
 
 // GET endpoint to retrieve subscriber stats (for admin use)
-export async function GET(req: NextRequest) {
+export async function GET(req: Request) {
   const url = new URL(req.url)
   const adminKey = url.searchParams.get('key')
   
   // Simple auth check - replace with proper auth in production
   if (adminKey !== process.env.ADMIN_KEY) {
-    return NextResponse.json(
-      { error: 'Unauthorized' },
-      { status: 401 }
+    return new Response(
+      JSON.stringify({ error: 'Unauthorized' }),
+      { status: 401, headers: { 'Content-Type': 'application/json' } }
     )
   }
 
@@ -195,7 +203,10 @@ export async function GET(req: NextRequest) {
     signupSources: getSignupSources(Array.from(subscribers.values()))
   }
 
-  return NextResponse.json(stats)
+  return new Response(
+    JSON.stringify(stats),
+    { status: 200, headers: { 'Content-Type': 'application/json' } }
+  )
 }
 
 function getTopInterests(subscribers: any[]): Record<string, number> {
