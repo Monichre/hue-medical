@@ -1,4 +1,11 @@
+'use client'
+import React, {useRef} from 'react'
+import {useGSAP} from '@gsap/react'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {Card, CardContent} from '@/components/ui/card'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const credentials = [
   {
@@ -28,16 +35,106 @@ const credentials = [
 ]
 
 const MeetAngelica = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const textColumnRef = useRef<HTMLDivElement>(null)
+  const sidebarRef = useRef<HTMLDivElement>(null)
+  const accentLeftRef = useRef<HTMLDivElement>(null)
+  const accentRightRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return
+
+      gsap.from(textColumnRef.current, {
+        y: 40,
+        opacity: 0,
+        ease: 'power2.out',
+        duration: 0.9,
+        scrollTrigger: {
+          trigger: textColumnRef.current,
+          start: 'top 80%',
+        },
+      })
+
+      const paragraphs = textColumnRef.current?.querySelectorAll('p') || []
+      gsap.from(paragraphs, {
+        y: 16,
+        opacity: 0,
+        rotate: -0.5,
+        stagger: 0.08,
+        ease: 'power2.out',
+        duration: 0.6,
+        scrollTrigger: {
+          trigger: textColumnRef.current,
+          start: 'top 75%'
+        },
+      })
+
+      const sidebarChildren = sidebarRef.current?.children || []
+      gsap.from(sidebarChildren, {
+        y: 24,
+        opacity: 0,
+        rotate: 0.6,
+        stagger: 0.06,
+        ease: 'power2.out',
+        duration: 0.7,
+        scrollTrigger: {
+          trigger: sidebarRef.current,
+          start: 'top 85%'
+        },
+      })
+
+      gsap.to(accentLeftRef.current, {
+        yPercent: -18,
+        xPercent: -8,
+        rotate: 4,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to(accentRightRef.current, {
+        yPercent: 14,
+        xPercent: 6,
+        rotate: -3,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+    },
+    {scope: sectionRef}
+  )
+
   return (
     <section
+      ref={sectionRef}
       id='about'
       className='section-padding'
       style={{backgroundColor: 'transparent', position: 'relative', zIndex: 15}}
     >
       <div className='content-width gutter'>
         <div className='grid grid-cols-1 lg:grid-cols-3 gap-16 items-start'>
+          <div className='pointer-events-none absolute -z-10 inset-0'>
+            <div
+              ref={accentLeftRef}
+              className='absolute -left-10 top-16 w-72 h-72 bg-[#C6B8A3]/10 rounded-lg rotate-6'
+            />
+            <div
+              ref={accentRightRef}
+              className='absolute right-4 bottom-0 w-40 h-40 bg-[#1C3B30]/20 rounded-full'
+            />
+          </div>
+
           {/* Main Bio */}
-          <div className='lg:col-span-2'>
+          <div ref={textColumnRef} className='lg:col-span-2'>
             <div className='mb-8'>
               <h2 className='font-display text-4xl lg:text-5xl font-bold text-[#F5F4F2] mb-6'>
                 Meet
@@ -100,7 +197,7 @@ const MeetAngelica = () => {
           </div>
 
           {/* Credentials Sidebar */}
-          <div className='space-y-6'>
+          <div ref={sidebarRef} className='space-y-6'>
             {credentials.map((section, index) => (
               <Card
                 key={index}

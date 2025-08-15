@@ -1,31 +1,107 @@
 'use client'
 import React, {useRef} from 'react'
-import {useParallax, useFadeIn} from '../../hooks/useParallax'
+import {useGSAP} from '@gsap/react'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
 export const RecoveryReImagined = () => {
+  const sectionRef = useRef<HTMLElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
   const borderTopRef = useRef<HTMLDivElement>(null)
   const borderBottomRef = useRef<HTMLDivElement>(null)
-  const {style: textStyle} = useFadeIn(textRef, {
-    delay: 0.2,
-  })
-  const {style: imageStyle} = useParallax(imageRef, {
-    speed: 0.15,
-  })
-  const {style: borderTopStyle} = useParallax(borderTopRef, {
-    speed: -0.1,
-  })
-  const {style: borderBottomStyle} = useParallax(borderBottomRef, {
-    speed: 0.1,
-  })
+  const imageAccentRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return
+
+      gsap.from(textRef.current, {
+        y: 40,
+        opacity: 0,
+        rotate: -1.5,
+        ease: 'power2.out',
+        duration: 1,
+        scrollTrigger: {
+          trigger: textRef.current,
+          start: 'top 80%',
+        },
+      })
+
+      gsap.from(imageRef.current, {
+        y: 80,
+        opacity: 0,
+        ease: 'power2.out',
+        duration: 1,
+        scrollTrigger: {
+          trigger: imageRef.current,
+          start: 'top 85%',
+        },
+      })
+
+      gsap.to(imageRef.current, {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to(borderTopRef.current, {
+        x: -40,
+        y: -60,
+        rotate: -8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to(borderBottomRef.current, {
+        x: 40,
+        y: 60,
+        rotate: 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to(imageAccentRef.current, {
+        yPercent: -20,
+        rotate: 2,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+    },
+    {scope: sectionRef}
+  )
+
   return (
     <section
+      ref={sectionRef}
       id='about'
       className='py-24 md:py-32 px-6 md:px-12 overflow-hidden'
       style={{backgroundColor: 'transparent', position: 'relative', zIndex: 15}}
     >
       <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center'>
-        <div ref={textRef} style={textStyle}>
+        <div ref={textRef}>
           <h2 className='font-bold text-4xl md:text-5xl leading-tight text-[#F5F4F2]'>
             Recovery, Re-imagined.
           </h2>
@@ -51,13 +127,14 @@ export const RecoveryReImagined = () => {
           <div
             ref={borderTopRef}
             className='absolute -top-6 -left-6 w-24 h-24 border border-[#C6B8A3]'
-            style={borderTopStyle}
           ></div>
+
           <div
-            ref={imageRef}
-            className='relative overflow-hidden'
-            style={imageStyle}
-          >
+            ref={imageAccentRef}
+            className='absolute -z-10 -left-8 top-8 w-3/4 h-3/4 bg-[#C6B8A3]/10 rounded-lg rotate-3'
+          ></div>
+
+          <div ref={imageRef} className='relative overflow-hidden'>
             <img
               src='/14.png'
               alt='Artistic portrait with digital glitch effects'
@@ -67,7 +144,6 @@ export const RecoveryReImagined = () => {
           <div
             ref={borderBottomRef}
             className='absolute -bottom-6 -right-6 w-24 h-24 border border-[#C6B8A3]'
-            style={borderBottomStyle}
           ></div>
         </div>
       </div>

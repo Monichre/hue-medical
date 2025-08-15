@@ -1,5 +1,5 @@
-import { savePatientInfo, retrievePatientInfo, scheduleAppointment } from '@/lib/medical-tools'
-import { healthcareMemory } from '@/lib/mem0'
+import { savePatientInfo, retrievePatientInfo, scheduleAppointment } from '../../lib/medical-tools.ts'
+import { healthcareMemory } from '../../lib/mem0.ts'
 
 /**
  * Hue Medical AI Agent

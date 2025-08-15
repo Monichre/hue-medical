@@ -1,4 +1,11 @@
+'use client'
+import React, {useRef} from 'react'
+import {useGSAP} from '@gsap/react'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {Card, CardContent} from '@/components/ui/card'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const principles = [
   {
@@ -53,8 +60,83 @@ const services = [
 ]
 
 export const ExpertApproach = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const principlesRef = useRef<HTMLDivElement>(null)
+  const imageWrapRef = useRef<HTMLDivElement>(null)
+  const servicesRef = useRef<HTMLDivElement>(null)
+  const accentRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return
+
+      const principleCards = principlesRef.current?.children || []
+      gsap.from(principleCards, {
+        y: 24,
+        opacity: 0,
+        stagger: 0.08,
+        ease: 'power2.out',
+        duration: 0.7,
+        scrollTrigger: {
+          trigger: principlesRef.current,
+          start: 'top 85%',
+        },
+      })
+
+      gsap.from(imageWrapRef.current, {
+        y: 60,
+        rotate: -1.5,
+        opacity: 0,
+        ease: 'power2.out',
+        duration: 0.9,
+        scrollTrigger: {
+          trigger: imageWrapRef.current,
+          start: 'top 85%',
+        },
+      })
+
+      gsap.to(imageWrapRef.current, {
+        yPercent: -10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      const serviceCards = servicesRef.current?.children || []
+      gsap.from(serviceCards, {
+        y: 20,
+        opacity: 0,
+        stagger: 0.06,
+        ease: 'power2.out',
+        duration: 0.6,
+        scrollTrigger: {
+          trigger: servicesRef.current,
+          start: 'top 85%',
+        },
+      })
+
+      gsap.to(accentRef.current, {
+        yPercent: -16,
+        rotate: 3,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+    },
+    {scope: sectionRef}
+  )
+
   return (
     <section
+      ref={sectionRef}
       id='expert-approach'
       className='section-padding bg-gradient-to-b from-background to-muted'
     >
@@ -74,9 +156,9 @@ export const ExpertApproach = () => {
           </p>
         </div>
 
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-16'>
+        <div className='relative grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-16'>
           {/* Principles Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+          <div ref={principlesRef} className='grid grid-cols-1 md:grid-cols-2 gap-8'>
             {principles.map((principle, index) => (
               <div
                 key={index}
@@ -98,7 +180,11 @@ export const ExpertApproach = () => {
           </div>
 
           {/* Image */}
-          <div className='relative'>
+          <div ref={imageWrapRef} className='relative'>
+            <div
+              ref={accentRef}
+              className='absolute -z-10 -left-6 -top-6 w-56 h-56 bg-primary/15 rounded-lg rotate-3'
+            />
             <img
               src='/16.png'
               alt='Modern artistic portrait representing compassionate care'
@@ -113,7 +199,7 @@ export const ExpertApproach = () => {
           <h3 className='font-display text-3xl font-bold text-foreground mb-8 text-center'>
             Our Specialized Services
           </h3>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
+          <div ref={servicesRef} className='grid grid-cols-1 md:grid-cols-3 gap-8'>
             {services.map((service, index) => (
               <Card key={index} className='hover-lift bg-card border-border/20'>
                 <CardContent className='p-6'>

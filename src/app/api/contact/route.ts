@@ -1,9 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
-import ContactFormEmail from '@/emails/contact-form'
+import ContactFormEmail from '../../../emails/contact-form.tsx'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Resend client is instantiated lazily inside the handler to avoid build-time env requirements
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -15,7 +14,7 @@ const contactSchema = z.object({
   preferredContact: z.enum(['email', 'phone', 'either']).optional(),
 })
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
     const body = await req.json()
     
@@ -23,13 +22,13 @@ export async function POST(req: NextRequest) {
     const validationResult = contactSchema.safeParse(body)
     
     if (!validationResult.success) {
-      return NextResponse.json(
-        { 
+      return new Response(
+        JSON.stringify({ 
           success: false, 
           error: 'Invalid form data',
           details: validationResult.error.issues
-        },
-        { status: 400 }
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
@@ -38,9 +37,9 @@ export async function POST(req: NextRequest) {
     // Check for required environment variables
     if (!process.env.RESEND_API_KEY) {
       console.error('RESEND_API_KEY is not configured')
-      return NextResponse.json(
-        { success: false, error: 'Email service not configured' },
-        { status: 500 }
+      return new Response(
+        JSON.stringify({ success: false, error: 'Email service not configured' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
@@ -59,6 +58,8 @@ export async function POST(req: NextRequest) {
     const priority = isUrgent || containsUrgentContent ? 'high' : 'normal'
 
     // Send email to Hue Medical team
+    const resend = new Resend(process.env.RESEND_API_KEY || 'DUMMY')
+
     const emailResponse = await resend.emails.send({
       from: 'Hue Medical Contact Form <noreply@hue-medical.com>', // Update with your verified domain
       to: [process.env.CONTACT_EMAIL || 'contact@hue-medical.com'], // Update with your contact email
@@ -83,11 +84,11 @@ export async function POST(req: NextRequest) {
       ]
     })
 
-    if (emailResponse.error) {
-      console.error('Failed to send email:', emailResponse.error)
-      return NextResponse.json(
-        { success: false, error: 'Failed to send message. Please try again.' },
-        { status: 500 }
+    if ((emailResponse as any).error) {
+      console.error('Failed to send email:', (emailResponse as any).error)
+      return new Response(
+        JSON.stringify({ success: false, error: 'Failed to send message. Please try again.' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
@@ -157,30 +158,33 @@ export async function POST(req: NextRequest) {
       console.error('Failed to send auto-response:', autoResponseError)
     }
 
-    return NextResponse.json({
-      success: true,
-      message: priority === 'high' 
-        ? 'Your urgent message has been sent and prioritized. Our team will respond as soon as possible.'
-        : 'Your message has been sent successfully. We\'ll respond within 24 hours.',
-      messageId: emailResponse.data?.id,
-      priority
-    })
+    return new Response(
+      JSON.stringify({
+        success: true,
+        message: priority === 'high' 
+          ? 'Your urgent message has been sent and prioritized. Our team will respond as soon as possible.'
+          : 'Your message has been sent successfully. We\'ll respond within 24 hours.',
+        messageId: (emailResponse as any).data?.id,
+        priority
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    )
 
   } catch (error) {
     console.error('Contact form error:', error)
-    return NextResponse.json(
-      { 
+    return new Response(
+      JSON.stringify({ 
         success: false, 
         error: 'An unexpected error occurred. Please try again later.' 
-      },
-      { status: 500 }
+      }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
     )
   }
 }
 
 export async function GET() {
-  return NextResponse.json(
-    { error: 'Method not allowed' },
-    { status: 405 }
+  return new Response(
+    JSON.stringify({ error: 'Method not allowed' }),
+    { status: 405, headers: { 'Content-Type': 'application/json' } }
   )
 }

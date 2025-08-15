@@ -1,15 +1,12 @@
 import { streamText, tool } from 'ai'
 import { z } from 'zod'
-import {
-  savePatientInfo,
-  retrievePatientInfo,
-  scheduleAppointment
-} from '../../../lib/medical-tools'
 
 export const runtime = 'nodejs' // needs Node for tool calls and Mem0 integration
 
 export async function POST( req: Request ) {
   const body = await req.json()
+
+  const { savePatientInfo, retrievePatientInfo, scheduleAppointment } = await import('../../../lib/medical-tools.ts')
 
   const result = await streamText( {
     model: process.env.PHI_MODE === 'true'

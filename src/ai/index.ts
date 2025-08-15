@@ -5,14 +5,14 @@ export {
   savePatientInfo,
   retrievePatientInfo,
   scheduleAppointment
-} from '@/lib/medical-tools'
+} from '../lib/medical-tools.ts'
 
 export type {
   PatientMemory,
   AppointmentResult
-} from '@/lib/medical-tools'
+} from '../lib/medical-tools.ts'
 
-export { healthcareMemory, HealthcareMemoryService } from '@/lib/mem0'
+export { healthcareMemory, HealthcareMemoryService } from '../lib/mem0.ts'
 
 // API Route is available at: /api/assistant
 // Use with Vercel AI SDK useChat hook:
